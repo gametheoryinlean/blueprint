@@ -21,7 +21,7 @@
     },
     {
       "id": "social_choice.fair_division.divisible.no_atoms_map_subtype",
-      "title": "Non-Atomicity Is Preserved by Subtype.val Pushforward",
+      "title": "Null Singletons Are Preserved by Subtype.val Pushforward",
       "href": "social_choice/social_choice_fair_division_divisible_no_atoms_map_subtype.html"
     }
   ],
@@ -44,12 +44,12 @@
       "qualified_name": "SocialChoice.FairDivision.Divisible.cut_exists",
       "module": "EconCSLib.SocialChoice.FairDivision.Divisible.DubinsSpanier",
       "kind": "lemma",
-      "signature": "lemma cut_exists (μ : Measure I) [IsFiniteMeasure μ] [NoAtoms μ]\n    (c : ℝ) (hc_pos : 0 < c) (hc_lt : c < (μ Set.univ).toReal) :\n    ∃ t : I, (μ (Set.Iic t)).toReal = c",
+      "signature": "lemma cut_exists (μ : Measure I) [IsFiniteMeasure μ] [NullSingletonClass μ]\n    (c : ℝ) (hc_pos : 0 < c) (hc_lt : c < (μ Set.univ).toReal) :\n    ∃ t : I, (μ (Set.Iic t)).toReal = c",
       "docstring": null,
       "repository_title": "EconCSLib",
-      "revision": "7cf3a05abbad108bdda61e018444aa58995e47cc",
-      "short_revision": "7cf3a05",
-      "source_url": "https://github.com/gametheoryinlean/EconCSLib/blob/7cf3a05abbad108bdda61e018444aa58995e47cc/EconCSLib/SocialChoice/FairDivision/Divisible/DubinsSpanier.lean#L124",
+      "revision": "50ce658e1eee1931350e7b8595312f76ef2487c9",
+      "short_revision": "50ce658",
+      "source_url": "https://github.com/gametheoryinlean/EconCSLib/blob/50ce658e1eee1931350e7b8595312f76ef2487c9/EconCSLib/SocialChoice/FairDivision/Divisible/DubinsSpanier.lean#L125",
       "doc_url": null,
       "has_sorry": false,
       "status": "resolved",
@@ -62,9 +62,9 @@
       "name": "EconCSLib.SocialChoice.FairDivision.Divisible.DubinsSpanier",
       "display_name": "EconCSLib.SocialChoice.FairDivision.Divisible.DubinsSpanier",
       "repository_title": "EconCSLib",
-      "revision": "7cf3a05abbad108bdda61e018444aa58995e47cc",
-      "short_revision": "7cf3a05",
-      "source_url": "https://github.com/gametheoryinlean/EconCSLib/blob/7cf3a05abbad108bdda61e018444aa58995e47cc/EconCSLib/SocialChoice/FairDivision/Divisible/DubinsSpanier.lean#L1",
+      "revision": "50ce658e1eee1931350e7b8595312f76ef2487c9",
+      "short_revision": "50ce658",
+      "source_url": "https://github.com/gametheoryinlean/EconCSLib/blob/50ce658e1eee1931350e7b8595312f76ef2487c9/EconCSLib/SocialChoice/FairDivision/Divisible/DubinsSpanier.lean#L1",
       "status": "resolved",
       "reason": null
     }

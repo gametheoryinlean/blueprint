@@ -11,7 +11,7 @@
     "social_choice.fair_division.divisible",
     "social_choice.fair_division.divisible.cut_and_choose"
   ],
-  "body_html": "<h1>Fair Cut Point Exists</h1>\n<p><strong>Theorem.</strong> For a finite non-atomic cutter measure $\\mu_0$ on the unit\ninterval $I = [0, 1]$, there exists a cut point $t \\in I$ that is fair\nfor the cutter\n([[social_choice.fair_division.divisible.cut_and_choose_alloc]]):\n$$\n\\mu_0([0, t]) = \\mu_0((t, 1]).\n$$</p>\n<p>In Lean: <code>fairCutPoint_exists</code>. Hypotheses: <code>[IsFiniteMeasure μ_0]</code> and\n<code>[NoAtoms μ_0]</code>.</p>",
+  "body_html": "<h1>Fair Cut Point Exists</h1>\n<p><strong>Theorem.</strong> For a finite cutter measure $\\mu_0$ on the unit interval $I = [0, 1]$\nwith measure zero on every singleton, there exists a cut point $t \\in I$ that is fair\nfor the cutter\n([[social_choice.fair_division.divisible.cut_and_choose_alloc]]):\n$$\n\\mu_0([0, t]) = \\mu_0((t, 1]).\n$$</p>\n<p>In Lean: <code>fairCutPoint_exists</code>. Hypotheses: <code>[IsFiniteMeasure μ_0]</code> and\n<code>[NullSingletonClass μ_0]</code>.</p>",
   "proof_html": "<p>This is an immediate specialization of the unit-interval IVT lemma\n[[social_choice.fair_division.divisible.cut_exists]] at the target value\n$c = \\mu_0(I)/2$ (in the real-valued / <code>toReal</code> form). The IVT yields a\n$t \\in I$ with $\\mu_0([0, t]) = c$; the complement satisfies $\\mu_0((t, 1])\n= \\mu_0(I) - c = c$.</p>\n<h2>Significance</h2>\n<p>This is the <em>existence-of-cuts</em> half of cut-and-choose. Combined with the\nguarantee that a fair cut makes the cutter envy-free\n([[social_choice.fair_division.divisible.cutter_envy_free_of_fair]]) and\nthe chooser is envy-free at every cut\n([[social_choice.fair_division.divisible.chooser_envy_free]]), it\nconstructively closes the EF-existence theorem for two agents on\nnon-atomic measures\n([[social_choice.fair_division.divisible.cut_and_choose_ef_exists]]).</p>\n<h2>References</h2>\n<ul>\n<li>Steinhaus, H. (1948). \"The Problem of Fair Division\". <em>Econometrica</em>.</li>\n<li>Robertson, J. M. and Webb, W. A. (1998). <em>Cake-Cutting Algorithms</em>, Ch. 1.</li>\n</ul>",
   "deps": [
     {
@@ -39,12 +39,12 @@
       "qualified_name": "SocialChoice.FairDivision.Divisible.fairCutPoint_exists",
       "module": "EconCSLib.SocialChoice.FairDivision.Divisible.CutAndChoose",
       "kind": "theorem",
-      "signature": "theorem fairCutPoint_exists\n    (μ : Fin 2 → Measure I) [IsFiniteMeasure (μ 0)] [NoAtoms (μ 0)] :\n    ∃ t : I, IsFairCutPoint μ t",
+      "signature": "theorem fairCutPoint_exists\n    (μ : Fin 2 → Measure I) [IsFiniteMeasure (μ 0)] [NullSingletonClass (μ 0)] :\n    ∃ t : I, IsFairCutPoint μ t",
       "docstring": null,
       "repository_title": "EconCSLib",
-      "revision": "7cf3a05abbad108bdda61e018444aa58995e47cc",
-      "short_revision": "7cf3a05",
-      "source_url": "https://github.com/gametheoryinlean/EconCSLib/blob/7cf3a05abbad108bdda61e018444aa58995e47cc/EconCSLib/SocialChoice/FairDivision/Divisible/CutAndChoose.lean#L208",
+      "revision": "50ce658e1eee1931350e7b8595312f76ef2487c9",
+      "short_revision": "50ce658",
+      "source_url": "https://github.com/gametheoryinlean/EconCSLib/blob/50ce658e1eee1931350e7b8595312f76ef2487c9/EconCSLib/SocialChoice/FairDivision/Divisible/CutAndChoose.lean#L208",
       "doc_url": null,
       "has_sorry": false,
       "status": "resolved",
@@ -57,9 +57,9 @@
       "name": "EconCSLib.SocialChoice.FairDivision.Divisible.CutAndChoose",
       "display_name": "EconCSLib.SocialChoice.FairDivision.Divisible.CutAndChoose",
       "repository_title": "EconCSLib",
-      "revision": "7cf3a05abbad108bdda61e018444aa58995e47cc",
-      "short_revision": "7cf3a05",
-      "source_url": "https://github.com/gametheoryinlean/EconCSLib/blob/7cf3a05abbad108bdda61e018444aa58995e47cc/EconCSLib/SocialChoice/FairDivision/Divisible/CutAndChoose.lean#L1",
+      "revision": "50ce658e1eee1931350e7b8595312f76ef2487c9",
+      "short_revision": "50ce658",
+      "source_url": "https://github.com/gametheoryinlean/EconCSLib/blob/50ce658e1eee1931350e7b8595312f76ef2487c9/EconCSLib/SocialChoice/FairDivision/Divisible/CutAndChoose.lean#L1",
       "status": "resolved",
       "reason": null
     }

@@ -1083,25 +1083,25 @@
         <li class="lean-ref">
           <span class="badge lean-kind">theorem</span>
           
-          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/7cf3a05abbad108bdda61e018444aa58995e47cc/EconCSLib/SocialChoice/FairDivision/Divisible/CutAndChoose.lean#L208"><code>SocialChoice.FairDivision.Divisible.fairCutPoint_exists</code></a>
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/50ce658e1eee1931350e7b8595312f76ef2487c9/EconCSLib/SocialChoice/FairDivision/Divisible/CutAndChoose.lean#L208"><code>SocialChoice.FairDivision.Divisible.fairCutPoint_exists</code></a>
           
           
           
           <span class="lean-source-meta">
-            EconCSLib @ 7cf3a05, EconCSLib.SocialChoice.FairDivision.Divisible.CutAndChoose
+            EconCSLib @ 50ce658, EconCSLib.SocialChoice.FairDivision.Divisible.CutAndChoose
           </span>
           
           
           
           <pre class="lean-signature"><code>theorem fairCutPoint_exists
-    (μ : Fin 2 → Measure I) [IsFiniteMeasure (μ 0)] [NoAtoms (μ 0)] :
+    (μ : Fin 2 → Measure I) [IsFiniteMeasure (μ 0)] [NullSingletonClass (μ 0)] :
     ∃ t : I, IsFairCutPoint μ t</code></pre>
         </li>
         
       </ul>
       
       <p class="lean-modules">Modules:
-        <a href="https://github.com/gametheoryinlean/EconCSLib/blob/7cf3a05abbad108bdda61e018444aa58995e47cc/EconCSLib/SocialChoice/FairDivision/Divisible/CutAndChoose.lean#L1"><code>EconCSLib.SocialChoice.FairDivision.Divisible.CutAndChoose</code></a>
+        <a href="https://github.com/gametheoryinlean/EconCSLib/blob/50ce658e1eee1931350e7b8595312f76ef2487c9/EconCSLib/SocialChoice/FairDivision/Divisible/CutAndChoose.lean#L1"><code>EconCSLib.SocialChoice.FairDivision.Divisible.CutAndChoose</code></a>
       </p>
       
     </div>
@@ -1110,15 +1110,15 @@
 
   <div class="theorem_thmcontent thm-content body">
     <h1>Fair Cut Point Exists</h1>
-<p><strong>Theorem.</strong> For a finite non-atomic cutter measure $\mu_0$ on the unit
-interval $I = [0, 1]$, there exists a cut point $t \in I$ that is fair
+<p><strong>Theorem.</strong> For a finite cutter measure $\mu_0$ on the unit interval $I = [0, 1]$
+with measure zero on every singleton, there exists a cut point $t \in I$ that is fair
 for the cutter
 ([[social_choice.fair_division.divisible.cut_and_choose_alloc]]):
 $$
 \mu_0([0, t]) = \mu_0((t, 1]).
 $$</p>
 <p>In Lean: <code>fairCutPoint_exists</code>. Hypotheses: <code>[IsFiniteMeasure μ_0]</code> and
-<code>[NoAtoms μ_0]</code>.</p>
+<code>[NullSingletonClass μ_0]</code>.</p>
     
     <details class="proof-details">
       <summary>Proof</summary>

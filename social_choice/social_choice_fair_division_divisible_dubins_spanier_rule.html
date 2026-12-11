@@ -1083,19 +1083,19 @@
         <li class="lean-ref">
           <span class="badge lean-kind">theorem</span>
           
-          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/7cf3a05abbad108bdda61e018444aa58995e47cc/EconCSLib/SocialChoice/FairDivision/Divisible/DubinsSpanier.lean#L430"><code>SocialChoice.FairDivision.Divisible.dubinsSpanier_exists_proportional_allocation</code></a>
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/50ce658e1eee1931350e7b8595312f76ef2487c9/EconCSLib/SocialChoice/FairDivision/Divisible/DubinsSpanier.lean#L431"><code>SocialChoice.FairDivision.Divisible.dubinsSpanier_exists_proportional_allocation</code></a>
           
           
           
           <span class="lean-source-meta">
-            EconCSLib @ 7cf3a05, EconCSLib.SocialChoice.FairDivision.Divisible.DubinsSpanier
+            EconCSLib @ 50ce658, EconCSLib.SocialChoice.FairDivision.Divisible.DubinsSpanier
           </span>
           
           
           <p class="lean-docstring">Bundled-instance form of Dubins-Spanier proportional existence.</p>
           <pre class="lean-signature"><code>theorem dubinsSpanier_exists_proportional_allocation (n : ℕ) (hn : 0 &lt; n)
     (M : MeasureInstance (Fin n) I)
-    [∀ i, IsFiniteMeasure (M.measure i)] [∀ i, NoAtoms (M.measure i)] :
+    [∀ i, IsFiniteMeasure (M.measure i)] [∀ i, NullSingletonClass (M.measure i)] :
     ∃ A : Allocation (Fin n) I,
       IsAllocation A ∧ M.IsProportional n A</code></pre>
         </li>
@@ -1103,26 +1103,26 @@
         <li class="lean-ref">
           <span class="badge lean-kind">theorem</span>
           
-          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/7cf3a05abbad108bdda61e018444aa58995e47cc/EconCSLib/SocialChoice/FairDivision/Divisible/DubinsSpanier.lean#L447"><code>SocialChoice.FairDivision.Divisible.dubinsSpanierRule_isProportional</code></a>
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/50ce658e1eee1931350e7b8595312f76ef2487c9/EconCSLib/SocialChoice/FairDivision/Divisible/DubinsSpanier.lean#L448"><code>SocialChoice.FairDivision.Divisible.dubinsSpanierRule_isProportional</code></a>
           
           
           
           <span class="lean-source-meta">
-            EconCSLib @ 7cf3a05, EconCSLib.SocialChoice.FairDivision.Divisible.DubinsSpanier
+            EconCSLib @ 50ce658, EconCSLib.SocialChoice.FairDivision.Divisible.DubinsSpanier
           </span>
           
           
           <p class="lean-docstring">The bundled Dubins-Spanier rule is proportional.</p>
           <pre class="lean-signature"><code>theorem dubinsSpanierRule_isProportional (n : ℕ) (hn : 0 &lt; n)
     (M : MeasureInstance (Fin n) I)
-    [∀ i, IsFiniteMeasure (M.measure i)] [∀ i, NoAtoms (M.measure i)] :
+    [∀ i, IsFiniteMeasure (M.measure i)] [∀ i, NullSingletonClass (M.measure i)] :
     M.IsProportional n (dubinsSpanierRule n hn M).1</code></pre>
         </li>
         
       </ul>
       
       <p class="lean-modules">Modules:
-        <a href="https://github.com/gametheoryinlean/EconCSLib/blob/7cf3a05abbad108bdda61e018444aa58995e47cc/EconCSLib/SocialChoice/FairDivision/Divisible/DubinsSpanier.lean#L1"><code>EconCSLib.SocialChoice.FairDivision.Divisible.DubinsSpanier</code></a>
+        <a href="https://github.com/gametheoryinlean/EconCSLib/blob/50ce658e1eee1931350e7b8595312f76ef2487c9/EconCSLib/SocialChoice/FairDivision/Divisible/DubinsSpanier.lean#L1"><code>EconCSLib.SocialChoice.FairDivision.Divisible.DubinsSpanier</code></a>
       </p>
       
     </div>

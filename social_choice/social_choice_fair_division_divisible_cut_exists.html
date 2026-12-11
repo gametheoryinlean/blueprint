@@ -1067,7 +1067,7 @@
         
         <li><a href="social_choice_fair_division_divisible_cdf_continuous.html">CDF of a Non-Atomic Finite Measure on ℝ Is Continuous</a></li>
         
-        <li><a href="social_choice_fair_division_divisible_no_atoms_map_subtype.html">Non-Atomicity Is Preserved by Subtype.val Pushforward</a></li>
+        <li><a href="social_choice_fair_division_divisible_no_atoms_map_subtype.html">Null Singletons Are Preserved by Subtype.val Pushforward</a></li>
         
       </ul>
     </div>
@@ -1083,17 +1083,17 @@
         <li class="lean-ref">
           <span class="badge lean-kind">lemma</span>
           
-          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/7cf3a05abbad108bdda61e018444aa58995e47cc/EconCSLib/SocialChoice/FairDivision/Divisible/DubinsSpanier.lean#L124"><code>SocialChoice.FairDivision.Divisible.cut_exists</code></a>
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/50ce658e1eee1931350e7b8595312f76ef2487c9/EconCSLib/SocialChoice/FairDivision/Divisible/DubinsSpanier.lean#L125"><code>SocialChoice.FairDivision.Divisible.cut_exists</code></a>
           
           
           
           <span class="lean-source-meta">
-            EconCSLib @ 7cf3a05, EconCSLib.SocialChoice.FairDivision.Divisible.DubinsSpanier
+            EconCSLib @ 50ce658, EconCSLib.SocialChoice.FairDivision.Divisible.DubinsSpanier
           </span>
           
           
           
-          <pre class="lean-signature"><code>lemma cut_exists (μ : Measure I) [IsFiniteMeasure μ] [NoAtoms μ]
+          <pre class="lean-signature"><code>lemma cut_exists (μ : Measure I) [IsFiniteMeasure μ] [NullSingletonClass μ]
     (c : ℝ) (hc_pos : 0 &lt; c) (hc_lt : c &lt; (μ Set.univ).toReal) :
     ∃ t : I, (μ (Set.Iic t)).toReal = c</code></pre>
         </li>
@@ -1101,7 +1101,7 @@
       </ul>
       
       <p class="lean-modules">Modules:
-        <a href="https://github.com/gametheoryinlean/EconCSLib/blob/7cf3a05abbad108bdda61e018444aa58995e47cc/EconCSLib/SocialChoice/FairDivision/Divisible/DubinsSpanier.lean#L1"><code>EconCSLib.SocialChoice.FairDivision.Divisible.DubinsSpanier</code></a>
+        <a href="https://github.com/gametheoryinlean/EconCSLib/blob/50ce658e1eee1931350e7b8595312f76ef2487c9/EconCSLib/SocialChoice/FairDivision/Divisible/DubinsSpanier.lean#L1"><code>EconCSLib.SocialChoice.FairDivision.Divisible.DubinsSpanier</code></a>
       </p>
       
     </div>
