@@ -1080,10 +1080,114 @@
       <header><h1>Lean declarations</h1><button class="closebtn" type="button">x</button></header>
       <ul class="uses">
         
+        <li class="lean-ref">
+          <span class="badge lean-kind">def</span>
+          
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/f22fb1889c770d077b89b72abb2ebd508161500a/EconCSLib/GameTheory/CoalitionalGame/ShapleyValue.lean#L62"><code>CoalitionalGame.shapleyWeight</code></a>
+          
+          
+          
+          <span class="lean-source-meta">
+            EconCSLib @ f22fb18, EconCSLib.GameTheory.CoalitionalGame.ShapleyValue
+          </span>
+          
+          
+          
+          <pre class="lean-signature"><code>noncomputable def shapleyWeight (n k : ℕ) : ℝ :=
+  (Nat.factorial k * Nat.factorial (n - k - 1) : ℝ) / Nat.factorial n</code></pre>
+        </li>
+        
+        <li class="lean-ref">
+          <span class="badge lean-kind">theorem</span>
+          
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/f22fb1889c770d077b89b72abb2ebd508161500a/EconCSLib/GameTheory/CoalitionalGame/ShapleyValue.lean#L103"><code>CoalitionalGame.sum_filter_not_mem_eq_sum_mem_erase</code></a>
+          
+          
+          
+          <span class="lean-source-meta">
+            EconCSLib @ f22fb18, EconCSLib.GameTheory.CoalitionalGame.ShapleyValue
+          </span>
+          
+          
+          
+          <pre class="lean-signature"><code>theorem sum_filter_not_mem_eq_sum_mem_erase {M : Type*} [AddCommMonoid M]
+    (f : N → Finset N → M) :
+    ∑ i : N, ∑ S ∈ Finset.univ.filter (i ∉ ·), f i S =
+      ∑ T : Finset N, ∑ i ∈ T, f i (T.erase i)</code></pre>
+        </li>
+        
+        <li class="lean-ref">
+          <span class="badge lean-kind">theorem</span>
+          
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/f22fb1889c770d077b89b72abb2ebd508161500a/EconCSLib/GameTheory/CoalitionalGame/ShapleyValue.lean#L134"><code>CoalitionalGame.sum_filter_not_mem_comm</code></a>
+          
+          
+          
+          <span class="lean-source-meta">
+            EconCSLib @ f22fb18, EconCSLib.GameTheory.CoalitionalGame.ShapleyValue
+          </span>
+          
+          
+          <p class="lean-docstring">Swap the order of summation in a double sum over players `i` and coalitions `S` with `i ∉ S`.</p>
+          <pre class="lean-signature"><code>theorem sum_filter_not_mem_comm {M : Type*} [AddCommMonoid M]
+    (f : N → Finset N → M) :
+    ∑ i : N, ∑ S ∈ Finset.univ.filter (i ∉ ·), f i S =
+      ∑ S : Finset N, ∑ i ∈ Finset.univ \ S, f i S</code></pre>
+        </li>
+        
+        <li class="lean-ref">
+          <span class="badge lean-kind">theorem</span>
+          
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/f22fb1889c770d077b89b72abb2ebd508161500a/EconCSLib/GameTheory/CoalitionalGame/ShapleyValue.lean#L167"><code>CoalitionalGame.sum_shapleyValue</code></a>
+          
+          
+          
+          <span class="lean-source-meta">
+            EconCSLib @ f22fb18, EconCSLib.GameTheory.CoalitionalGame.ShapleyValue
+          </span>
+          
+          
+          <p class="lean-docstring">The Shapley value distributes the worth of the grand coalition. [MSZ 18.18]</p>
+          <pre class="lean-signature"><code>theorem sum_shapleyValue : ∑ i : N, G.shapleyValue i = G.v Finset.univ</code></pre>
+        </li>
+        
+        <li class="lean-ref">
+          <span class="badge lean-kind">theorem</span>
+          
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/f22fb1889c770d077b89b72abb2ebd508161500a/EconCSLib/GameTheory/CoalitionalGame/ShapleyValue.lean#L222"><code>CoalitionalGame.shapleyValue_isEfficient</code></a>
+          
+          
+          
+          <span class="lean-source-meta">
+            EconCSLib @ f22fb18, EconCSLib.GameTheory.CoalitionalGame.ShapleyValue
+          </span>
+          
+          
+          <p class="lean-docstring">The Shapley value of a finite coalitional game is an efficient payoff vector. [MSZ 18.18]</p>
+          <pre class="lean-signature"><code>theorem shapleyValue_isEfficient : G.IsEfficient G.shapleyValue</code></pre>
+        </li>
+        
+        <li class="lean-ref">
+          <span class="badge lean-kind">theorem</span>
+          
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/f22fb1889c770d077b89b72abb2ebd508161500a/EconCSLib/GameTheory/CoalitionalGame/ShapleyValue.lean#L226"><code>CoalitionalGame.shapleyValue_satisfiesEfficiency</code></a>
+          
+          
+          
+          <span class="lean-source-meta">
+            EconCSLib @ f22fb18, EconCSLib.GameTheory.CoalitionalGame.ShapleyValue
+          </span>
+          
+          
+          <p class="lean-docstring">The Shapley value solution concept satisfies the efficiency axiom. [MSZ 18.18]</p>
+          <pre class="lean-signature"><code>theorem shapleyValue_satisfiesEfficiency :
+    SatisfiesEfficiency (N := N) shapleyValue</code></pre>
+        </li>
+        
       </ul>
       
       <p class="lean-modules">Modules:
-        <a href="https://github.com/gametheoryinlean/EconCSLib/blob/43e8f202f3fd261bb27534b7f9ce4c233450d4ca/EconCSLib/GameTheory/CoalitionalGame/ShapleyValue.lean#L1"><code>EconCSLib.GameTheory.CoalitionalGame.ShapleyValue</code></a>
+        <a href="https://github.com/gametheoryinlean/EconCSLib/blob/f22fb1889c770d077b89b72abb2ebd508161500a/EconCSLib/GameTheory/CoalitionalGame/ShapleyValue.lean#L1"><code>EconCSLib.GameTheory.CoalitionalGame.ShapleyValue</code></a>
       </p>
       
     </div>
@@ -1102,12 +1206,16 @@ $$</p>
       <div class="proof-body">
         <p>Sketch</p>
 <p>Expand the Shapley formula and exchange the sums over players and predecessor
-coalitions. Each coalition marginal contribution appears with the number of
-orders in which it is the relevant predecessor set. The resulting telescoping
-over permutations leaves exactly $v(N)-v(\varnothing)=v(N)$.</p>
+coalitions. Reindexing the positive terms <code>(i, S)</code> with <code>i ∉ S</code> to <code>(T, i)</code> via
+<code>T = S ∪ {i}</code> and exchanging the order of summation in the negative terms groups
+the total sum by coalition <code>T ⊆ N</code>. Every proper nonempty coalition <code>∅ ≠ T ⊂ N</code>
+appears with equal positive and negative weights
+$|T|!(|N|-|T|)!/|N|!$ and cancels identically, leaving $v(N)-v(\varnothing)=v(N)$.</p>
 <h2>Lean Status</h2>
-<p>The Lean module defines the Shapley value. Efficiency remains a blueprint
-target with a combinatorial proof route.</p>
+<p>Proved in <code>EconCSLib.GameTheory.CoalitionalGame.ShapleyValue</code> via
+<code>CoalitionalGame.sum_shapleyValue</code>, <code>CoalitionalGame.shapleyValue_isEfficient</code>,
+and <code>CoalitionalGame.shapleyValue_satisfiesEfficiency</code>, together with reusable
+coalition-sum reindexing lemmas.</p>
 <h2>References</h2>
 <ul>
 <li>[MSZ Ch.18, Thm 18.18] Maschler, Solan, Zamir, <em>Game Theory</em>.</li>

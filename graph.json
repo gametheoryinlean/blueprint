@@ -579,7 +579,15 @@
         "IsPositiveAffineOf",
         "IsPositiveAffineOf.preserves_le",
         "IsPositiveAffineOf.preserves_representation",
-        "IsPositiveAffineOf.symm"
+        "IsPositiveAffineOf.symm",
+        "IsPositiveAffineOf.isLinearUtility",
+        "IsPositiveAffineOf.expectedValue",
+        "IsLinearUtility.isPositiveAffineOf",
+        "IsLinearUtility.isPositiveAffineOf_iff",
+        "IsLinearUtility.isPositiveAffineOf_of_representsPreference",
+        "IsLinearUtility.representsPreference_iff_isPositiveAffineOf",
+        "expectedValue_isPositiveAffineOf_iff",
+        "expectedValue_representsPreference_iff_isPositiveAffineOf"
       ],
       "topic": "foundation.utility",
       "uses": [
@@ -1075,7 +1083,14 @@
         "game_theory.cooperative_game",
         "game_theory.cooperative_game.shapley_value"
       ],
-      "lean_declarations": [],
+      "lean_declarations": [
+        "CoalitionalGame.shapleyWeight",
+        "CoalitionalGame.sum_filter_not_mem_eq_sum_mem_erase",
+        "CoalitionalGame.sum_filter_not_mem_comm",
+        "CoalitionalGame.sum_shapleyValue",
+        "CoalitionalGame.shapleyValue_isEfficient",
+        "CoalitionalGame.shapleyValue_satisfiesEfficiency"
+      ],
       "topic": "game_theory.cooperative_game",
       "uses": [
         "game_theory.cooperative_game.shapley_axioms",

@@ -1081,12 +1081,12 @@
         <li class="lean-ref">
           <span class="badge lean-kind">def</span>
           
-          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/43e8f202f3fd261bb27534b7f9ce4c233450d4ca/EconCSLib/Foundation/Utility/AffineTransform.lean#L39"><code>IsPositiveAffineOf</code></a>
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/f22fb1889c770d077b89b72abb2ebd508161500a/EconCSLib/Foundation/Utility/AffineTransform.lean#L51"><code>IsPositiveAffineOf</code></a>
           
           
           
           <span class="lean-source-meta">
-            EconCSLib @ 43e8f20, EconCSLib.Foundation.Utility.AffineTransform
+            EconCSLib @ f22fb18, EconCSLib.Foundation.Utility.AffineTransform
           </span>
           
           
@@ -1098,12 +1098,12 @@
         <li class="lean-ref">
           <span class="badge lean-kind">theorem</span>
           
-          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/43e8f202f3fd261bb27534b7f9ce4c233450d4ca/EconCSLib/Foundation/Utility/AffineTransform.lean#L55"><code>IsPositiveAffineOf.preserves_le</code></a>
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/f22fb1889c770d077b89b72abb2ebd508161500a/EconCSLib/Foundation/Utility/AffineTransform.lean#L67"><code>IsPositiveAffineOf.preserves_le</code></a>
           
           
           
           <span class="lean-source-meta">
-            EconCSLib @ 43e8f20, EconCSLib.Foundation.Utility.AffineTransform
+            EconCSLib @ f22fb18, EconCSLib.Foundation.Utility.AffineTransform
           </span>
           
           
@@ -1116,12 +1116,12 @@
         <li class="lean-ref">
           <span class="badge lean-kind">theorem</span>
           
-          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/43e8f202f3fd261bb27534b7f9ce4c233450d4ca/EconCSLib/Foundation/Utility/AffineTransform.lean#L70"><code>IsPositiveAffineOf.preserves_representation</code></a>
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/f22fb1889c770d077b89b72abb2ebd508161500a/EconCSLib/Foundation/Utility/AffineTransform.lean#L82"><code>IsPositiveAffineOf.preserves_representation</code></a>
           
           
           
           <span class="lean-source-meta">
-            EconCSLib @ 43e8f20, EconCSLib.Foundation.Utility.AffineTransform
+            EconCSLib @ f22fb18, EconCSLib.Foundation.Utility.AffineTransform
           </span>
           
           
@@ -1134,12 +1134,12 @@
         <li class="lean-ref">
           <span class="badge lean-kind">theorem</span>
           
-          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/43e8f202f3fd261bb27534b7f9ce4c233450d4ca/EconCSLib/Foundation/Utility/AffineTransform.lean#L79"><code>IsPositiveAffineOf.symm</code></a>
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/f22fb1889c770d077b89b72abb2ebd508161500a/EconCSLib/Foundation/Utility/AffineTransform.lean#L91"><code>IsPositiveAffineOf.symm</code></a>
           
           
           
           <span class="lean-source-meta">
-            EconCSLib @ 43e8f20, EconCSLib.Foundation.Utility.AffineTransform
+            EconCSLib @ f22fb18, EconCSLib.Foundation.Utility.AffineTransform
           </span>
           
           
@@ -1148,10 +1148,164 @@
     (h : IsPositiveAffineOf u v) : IsPositiveAffineOf v u</code></pre>
         </li>
         
+        <li class="lean-ref">
+          <span class="badge lean-kind">theorem</span>
+          
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/f22fb1889c770d077b89b72abb2ebd508161500a/EconCSLib/Foundation/Utility/AffineTransform.lean#L105"><code>IsPositiveAffineOf.isLinearUtility</code></a>
+          
+          
+          
+          <span class="lean-source-meta">
+            EconCSLib @ f22fb18, EconCSLib.Foundation.Utility.AffineTransform
+          </span>
+          
+          
+          <p class="lean-docstring">A positive affine transformation of a linear utility on lotteries is again linear.</p>
+          <pre class="lean-signature"><code>theorem IsPositiveAffineOf.isLinearUtility {u v : Lottery 𝕜 O → 𝕜}
+    (h : IsPositiveAffineOf u v) (hu : IsLinearUtility u) :
+    IsLinearUtility v</code></pre>
+        </li>
+        
+        <li class="lean-ref">
+          <span class="badge lean-kind">theorem</span>
+          
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/f22fb1889c770d077b89b72abb2ebd508161500a/EconCSLib/Foundation/Utility/AffineTransform.lean#L115"><code>IsPositiveAffineOf.expectedValue</code></a>
+          
+          
+          
+          <span class="lean-source-meta">
+            EconCSLib @ f22fb18, EconCSLib.Foundation.Utility.AffineTransform
+          </span>
+          
+          
+          
+          <pre class="lean-signature"><code>theorem IsPositiveAffineOf.expectedValue {f g : O → 𝕜}
+    (h : IsPositiveAffineOf f g) :
+    IsPositiveAffineOf (fun L : Lottery 𝕜 O =&gt; Lottery.expectedValue L f)
+      (fun L : Lottery 𝕜 O =&gt; Lottery.expectedValue L g)</code></pre>
+        </li>
+        
+        <li class="lean-ref">
+          <span class="badge lean-kind">theorem</span>
+          
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/f22fb1889c770d077b89b72abb2ebd508161500a/EconCSLib/Foundation/Utility/AffineTransform.lean#L134"><code>IsLinearUtility.isPositiveAffineOf</code></a>
+          
+          
+          
+          <span class="lean-source-meta">
+            EconCSLib @ f22fb18, EconCSLib.Foundation.Utility.AffineTransform
+          </span>
+          
+          
+          
+          <pre class="lean-signature"><code>theorem IsLinearUtility.isPositiveAffineOf {u v : Lottery 𝕜 O → 𝕜}
+    (hu : IsLinearUtility u) (hv : IsLinearUtility v)
+    (hsame : ∀ L₁ L₂ : Lottery 𝕜 O, u L₁ ≤ u L₂ ↔ v L₁ ≤ v L₂) :
+    IsPositiveAffineOf u v</code></pre>
+        </li>
+        
+        <li class="lean-ref">
+          <span class="badge lean-kind">theorem</span>
+          
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/f22fb1889c770d077b89b72abb2ebd508161500a/EconCSLib/Foundation/Utility/AffineTransform.lean#L223"><code>IsLinearUtility.isPositiveAffineOf_iff</code></a>
+          
+          
+          
+          <span class="lean-source-meta">
+            EconCSLib @ f22fb18, EconCSLib.Foundation.Utility.AffineTransform
+          </span>
+          
+          
+          
+          <pre class="lean-signature"><code>theorem IsLinearUtility.isPositiveAffineOf_iff {u v : Lottery 𝕜 O → 𝕜}
+    (hu : IsLinearUtility u) (hv : IsLinearUtility v) :
+    (∀ L₁ L₂ : Lottery 𝕜 O, u L₁ ≤ u L₂ ↔ v L₁ ≤ v L₂) ↔ IsPositiveAffineOf u v</code></pre>
+        </li>
+        
+        <li class="lean-ref">
+          <span class="badge lean-kind">theorem</span>
+          
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/f22fb1889c770d077b89b72abb2ebd508161500a/EconCSLib/Foundation/Utility/AffineTransform.lean#L230"><code>IsLinearUtility.isPositiveAffineOf_of_representsPreference</code></a>
+          
+          
+          
+          <span class="lean-source-meta">
+            EconCSLib @ f22fb18, EconCSLib.Foundation.Utility.AffineTransform
+          </span>
+          
+          
+          
+          <pre class="lean-signature"><code>theorem IsLinearUtility.isPositiveAffineOf_of_representsPreference
+    [Preorder (Lottery 𝕜 O)] {u v : Lottery 𝕜 O → 𝕜}
+    (hu : IsLinearUtility u) (hv : IsLinearUtility v)
+    (hrep_u : RepresentsPreference u) (hrep_v : RepresentsPreference v) :
+    IsPositiveAffineOf u v</code></pre>
+        </li>
+        
+        <li class="lean-ref">
+          <span class="badge lean-kind">theorem</span>
+          
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/f22fb1889c770d077b89b72abb2ebd508161500a/EconCSLib/Foundation/Utility/AffineTransform.lean#L241"><code>IsLinearUtility.representsPreference_iff_isPositiveAffineOf</code></a>
+          
+          
+          
+          <span class="lean-source-meta">
+            EconCSLib @ f22fb18, EconCSLib.Foundation.Utility.AffineTransform
+          </span>
+          
+          
+          
+          <pre class="lean-signature"><code>theorem IsLinearUtility.representsPreference_iff_isPositiveAffineOf
+    [Preorder (Lottery 𝕜 O)] {u v : Lottery 𝕜 O → 𝕜}
+    (hu : IsLinearUtility u) (hv : IsLinearUtility v)
+    (hrep_u : RepresentsPreference u) :
+    RepresentsPreference v ↔ IsPositiveAffineOf u v</code></pre>
+        </li>
+        
+        <li class="lean-ref">
+          <span class="badge lean-kind">theorem</span>
+          
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/f22fb1889c770d077b89b72abb2ebd508161500a/EconCSLib/Foundation/Utility/AffineTransform.lean#L253"><code>expectedValue_isPositiveAffineOf_iff</code></a>
+          
+          
+          
+          <span class="lean-source-meta">
+            EconCSLib @ f22fb18, EconCSLib.Foundation.Utility.AffineTransform
+          </span>
+          
+          
+          
+          <pre class="lean-signature"><code>theorem expectedValue_isPositiveAffineOf_iff {f g : O → 𝕜} :
+    (∀ L₁ L₂ : Lottery 𝕜 O,
+      Lottery.expectedValue L₁ f ≤ Lottery.expectedValue L₂ f ↔
+      Lottery.expectedValue L₁ g ≤ Lottery.expectedValue L₂ g) ↔
+    IsPositiveAffineOf f g</code></pre>
+        </li>
+        
+        <li class="lean-ref">
+          <span class="badge lean-kind">theorem</span>
+          
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/f22fb1889c770d077b89b72abb2ebd508161500a/EconCSLib/Foundation/Utility/AffineTransform.lean#L274"><code>expectedValue_representsPreference_iff_isPositiveAffineOf</code></a>
+          
+          
+          
+          <span class="lean-source-meta">
+            EconCSLib @ f22fb18, EconCSLib.Foundation.Utility.AffineTransform
+          </span>
+          
+          
+          
+          <pre class="lean-signature"><code>theorem expectedValue_representsPreference_iff_isPositiveAffineOf
+    [Preorder (Lottery 𝕜 O)] {f g : O → 𝕜}
+    (hrep_f : RepresentsPreference (fun L : Lottery 𝕜 O =&gt; Lottery.expectedValue L f)) :
+    RepresentsPreference (fun L : Lottery 𝕜 O =&gt; Lottery.expectedValue L g) ↔
+      IsPositiveAffineOf f g</code></pre>
+        </li>
+        
       </ul>
       
       <p class="lean-modules">Modules:
-        <a href="https://github.com/gametheoryinlean/EconCSLib/blob/43e8f202f3fd261bb27534b7f9ce4c233450d4ca/EconCSLib/Foundation/Utility/AffineTransform.lean#L1"><code>EconCSLib.Foundation.Utility.AffineTransform</code></a>
+        <a href="https://github.com/gametheoryinlean/EconCSLib/blob/f22fb1889c770d077b89b72abb2ebd508161500a/EconCSLib/Foundation/Utility/AffineTransform.lean#L1"><code>EconCSLib.Foundation.Utility.AffineTransform</code></a>
       </p>
       
     </div>
@@ -1173,12 +1327,19 @@ represents the same preference relation.</p>
       <summary>Proof</summary>
       <div class="proof-body">
         <p>Sketch</p>
-<p>The order-preserving direction is immediate from $a&gt;0$. For uniqueness, compare
-the two representations on degenerate lotteries and use linearity over lotteries
-to extend the affine relation from outcomes to all lotteries.</p>
-<p>The Lean library has the positive-affine relation and its order-preservation and
-inverse lemmas. The full uniqueness theorem for linear utility functionals is
-still an open theorem target in <code>EconCSLib/Utility/Lottery.lean</code>.</p>
+<p>The order-preserving direction is immediate from $a&gt;0$. For uniqueness, if $u$
+is constant over all lotteries then $v$ is also constant and differs by an
+additive shift ($a=1$). Otherwise choose two lotteries $L_{\min}, L_{\max}$
+with $u(L_{\min}) &lt; u(L_{\max})$ (hence $v(L_{\min}) &lt; v(L_{\max})$) and set
+$a = (v(L_{\max}) - v(L_{\min})) / (u(L_{\max}) - u(L_{\min})) &gt; 0$ and
+$b = v(L_{\min}) - a\,u(L_{\min})$. For any lottery $L$, taking an appropriate
+convex mixture <code>Lottery.mix</code> of $L, L_{\min}, L_{\max}$ yields an indifference
+between two lotteries under $u$, hence under $v$, and linearity of $u$ and $v$
+forces $v(L) = a\,u(L) + b$. Evaluating on degenerate lotteries <code>Lottery.pure</code>
+specializes the equivalence directly to outcome payoff functions.</p>
+<p>All directions (linear-utility uniqueness, preference-representation
+biconditionals, and outcome-level expected-utility uniqueness) are formally
+verified in <code>EconCSLib/Foundation/Utility/AffineTransform.lean</code>.</p>
 <h2>References</h2>
 <ul>
 <li>[MSZ, Chapter 2, Thm. 2.22] Maschler, Solan, and Zamir, <em>Game Theory</em>. Uniqueness of expected utility up to positive affine transformation.</li>
