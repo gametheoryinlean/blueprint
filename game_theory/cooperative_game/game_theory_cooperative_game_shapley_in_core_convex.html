@@ -1067,6 +1067,8 @@
         
         <li><a href="game_theory_cooperative_game_shapley_value.html">Shapley Value</a></li>
         
+        <li><a href="game_theory_cooperative_game_shapley_value_efficient.html">Shapley Value Is Efficient</a></li>
+        
         <li><a href="game_theory_cooperative_game_convex_game.html">Convex Coalitional Game</a></li>
         
         <li><a href="game_theory_cooperative_game_core.html">Core Of A Coalitional Game</a></li>
@@ -1082,10 +1084,44 @@
       <header><h1>Lean declarations</h1><button class="closebtn" type="button">x</button></header>
       <ul class="uses">
         
+        <li class="lean-ref">
+          <span class="badge lean-kind">theorem</span>
+          
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/e8f338d188a077396383585a49ae69542c3a9167/EconCSLib/GameTheory/CoalitionalGame/ShapleyValue.lean#L238"><code>CoalitionalGame.marginalContrib_mono_of_isConvex</code></a>
+          
+          
+          
+          <span class="lean-source-meta">
+            EconCSLib @ e8f338d, EconCSLib.GameTheory.CoalitionalGame.ShapleyValue
+          </span>
+          
+          
+          
+          <pre class="lean-signature"><code>theorem marginalContrib_mono_of_isConvex (hG : G.IsConvex) {S T : Finset N} {i : N}
+    (hST : S ⊆ T) (hi : i ∉ T) :
+    G.marginalContrib i S ≤ G.marginalContrib i T</code></pre>
+        </li>
+        
+        <li class="lean-ref">
+          <span class="badge lean-kind">theorem</span>
+          
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/e8f338d188a077396383585a49ae69542c3a9167/EconCSLib/GameTheory/CoalitionalGame/ShapleyValue.lean#L248"><code>CoalitionalGame.shapleyValue_mem_core_of_isConvex</code></a>
+          
+          
+          
+          <span class="lean-source-meta">
+            EconCSLib @ e8f338d, EconCSLib.GameTheory.CoalitionalGame.ShapleyValue
+          </span>
+          
+          
+          <p class="lean-docstring">The Shapley value of a convex game belongs to its core. [MSZ 18.32]</p>
+          <pre class="lean-signature"><code>theorem shapleyValue_mem_core_of_isConvex (hG : G.IsConvex) : G.shapleyValue ∈ G.Core</code></pre>
+        </li>
+        
       </ul>
       
       <p class="lean-modules">Modules:
-        <a href="https://github.com/gametheoryinlean/EconCSLib/blob/9c9c3d24733e9518e16b61e27f08df53c0b8d0e0/EconCSLib/GameTheory/CoalitionalGame/ShapleyValue.lean#L1"><code>EconCSLib.GameTheory.CoalitionalGame.ShapleyValue</code></a>
+        <a href="https://github.com/gametheoryinlean/EconCSLib/blob/e8f338d188a077396383585a49ae69542c3a9167/EconCSLib/GameTheory/CoalitionalGame/ShapleyValue.lean#L1"><code>EconCSLib.GameTheory.CoalitionalGame.ShapleyValue</code></a>
       </p>
       
     </div>
@@ -1094,29 +1130,50 @@
 
   <div class="theorem_thmcontent thm-content body">
     <h1>Shapley Value Lies In The Core Of A Convex Game</h1>
-<p><strong>Theorem.</strong> If a TU game is convex, then its Shapley value belongs to the
+<p><strong>Theorem.</strong> If a finite TU game is convex, then its Shapley value belongs to the
 core.</p>
-<p>Convexity means marginal contributions are increasing with coalition size.
-This increasing-marginal-returns property makes the Shapley average satisfy
-every coalitional rationality inequality:
+    
+    <details class="proof-details">
+      <summary>Proof</summary>
+      <div class="proof-body">
+        <p>Sketch</p>
+<p>Fix a coalition $T$. Keep the same player set and define $w(S)=v(S\cap T)$.
+Players outside $T$ contribute zero in $w$. By
+[[game_theory.cooperative_game.shapley_value_efficient]], the Shapley
+payoffs in $w$ therefore sum to $v(T)$ over the players in $T$.</p>
+<p>For $i\in T$ and $i\notin S$, the marginal contribution of $i$ to $S$ in
+$w$ equals its marginal contribution to $S\cap T$ in $v$. Supermodularity
+applied to $(S\cap T)\cup\{i\}$ and $S$ bounds this by the contribution
+to $S$ in $v$. Both games use the same nonnegative Shapley weights, so
 $$
-  \sum_{i \in S}\operatorname{Sh}_i(v) \ge v(S)
-  \quad\text{for every } S \subseteq N.
+  v(T)=\sum_{i\in T}\operatorname{Sh}_i(w)
+  \le \sum_{i\in T}\operatorname{Sh}_i(v).
 $$
-Together with Shapley efficiency, this places the Shapley payoff vector in
-the core.</p>
+Efficiency in $v$ gives the remaining core condition.</p>
 <h2>Lean Status</h2>
-<p>The Lean module defines the Shapley value and core predicates. This theorem
-remains a blueprint target.</p>
+<p><code>CoalitionalGame.marginalContrib_mono_of_isConvex</code> proves the comparison
+under inclusion. <code>CoalitionalGame.shapleyValue_mem_core_of_isConvex</code> applies
+it to the restricted worth function.</p>
 <h2>References</h2>
 <ul>
 <li>[MSZ Ch.18, Thm 18.32] Maschler, Solan, Zamir, <em>Game Theory</em>.</li>
 </ul>
+      </div>
+    </details>
     
   </div>
 
   
 
+  
+  <section class="deps deps-used-by">
+    <h2>Used by</h2>
+    <ul>
+      
+      <li><a href="game_theory_cooperative_game_convex_game_core_nonempty.html">Convex Games Have Nonempty Core</a></li>
+      
+    </ul>
+  </section>
   
 
   

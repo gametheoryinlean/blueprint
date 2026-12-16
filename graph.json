@@ -749,9 +749,6 @@
         "game_theory.cooperative_game.balanced_game",
         "game_theory.cooperative_game.core",
         "math.linear_programming.strong_duality"
-      ],
-      "used_by": [
-        "game_theory.cooperative_game.convex_game_core_nonempty"
       ]
     },
     {
@@ -797,11 +794,13 @@
         "game_theory.cooperative_game",
         "game_theory.cooperative_game.classes"
       ],
-      "lean_declarations": [],
+      "lean_declarations": [
+        "CoalitionalGame.core_nonempty_of_isConvex"
+      ],
       "topic": "game_theory.cooperative_game",
       "uses": [
-        "game_theory.cooperative_game.bondareva_shapley",
-        "game_theory.cooperative_game.convex_game"
+        "game_theory.cooperative_game.convex_game",
+        "game_theory.cooperative_game.shapley_in_core_convex"
       ]
     },
     {
@@ -1010,12 +1009,19 @@
         "game_theory.cooperative_game",
         "game_theory.cooperative_game.shapley_value"
       ],
-      "lean_declarations": [],
+      "lean_declarations": [
+        "CoalitionalGame.marginalContrib_mono_of_isConvex",
+        "CoalitionalGame.shapleyValue_mem_core_of_isConvex"
+      ],
       "topic": "game_theory.cooperative_game",
       "uses": [
         "game_theory.cooperative_game.convex_game",
         "game_theory.cooperative_game.core",
-        "game_theory.cooperative_game.shapley_value"
+        "game_theory.cooperative_game.shapley_value",
+        "game_theory.cooperative_game.shapley_value_efficient"
+      ],
+      "used_by": [
+        "game_theory.cooperative_game.convex_game_core_nonempty"
       ]
     },
     {
@@ -1095,6 +1101,9 @@
       "uses": [
         "game_theory.cooperative_game.shapley_axioms",
         "game_theory.cooperative_game.shapley_value"
+      ],
+      "used_by": [
+        "game_theory.cooperative_game.shapley_in_core_convex"
       ]
     },
     {
@@ -14849,11 +14858,11 @@
       "to": "game_theory.cooperative_game.convex_game"
     },
     {
-      "from": "game_theory.cooperative_game.bondareva_shapley",
+      "from": "game_theory.cooperative_game.convex_game",
       "to": "game_theory.cooperative_game.convex_game_core_nonempty"
     },
     {
-      "from": "game_theory.cooperative_game.convex_game",
+      "from": "game_theory.cooperative_game.shapley_in_core_convex",
       "to": "game_theory.cooperative_game.convex_game_core_nonempty"
     },
     {
@@ -14898,6 +14907,10 @@
     },
     {
       "from": "game_theory.cooperative_game.shapley_value",
+      "to": "game_theory.cooperative_game.shapley_in_core_convex"
+    },
+    {
+      "from": "game_theory.cooperative_game.shapley_value_efficient",
       "to": "game_theory.cooperative_game.shapley_in_core_convex"
     },
     {
