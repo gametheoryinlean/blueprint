@@ -1069,6 +1069,8 @@
         
         <li><a href="game_theory_cooperative_game_shapley_axioms.html">Shapley Axioms</a></li>
         
+        <li><a href="game_theory_cooperative_game_shapley_value_efficient.html">Shapley Value Is Efficient</a></li>
+        
       </ul>
     </div>
   </div>
@@ -1080,10 +1082,187 @@
       <header><h1>Lean declarations</h1><button class="closebtn" type="button">x</button></header>
       <ul class="uses">
         
+        <li class="lean-ref">
+          <span class="badge lean-kind">def</span>
+          
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/8b427461d8ef6106c5d5ae428049e2a8cd012fea/EconCSLib/GameTheory/CoalitionalGame/ShapleyUniqueness.lean#L40"><code>CoalitionalGame.unanimityGame</code></a>
+          
+          
+          
+          <span class="lean-source-meta">
+            EconCSLib @ 8b42746, EconCSLib.GameTheory.CoalitionalGame.ShapleyUniqueness
+          </span>
+          
+          
+          
+          <pre class="lean-signature"><code>def unanimityGame (T : Finset N) (hT : T.Nonempty) (c : ℝ) : CoalitionalGame N ℝ where
+  v S := if T ⊆ S then c else 0
+  empty_zero := by simp [hT.ne_empty]</code></pre>
+        </li>
+        
+        <li class="lean-ref">
+          <span class="badge lean-kind">theorem</span>
+          
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/8b427461d8ef6106c5d5ae428049e2a8cd012fea/EconCSLib/GameTheory/CoalitionalGame/ShapleyUniqueness.lean#L45"><code>CoalitionalGame.unanimityGame_isNullPlayer</code></a>
+          
+          
+          
+          <span class="lean-source-meta">
+            EconCSLib @ 8b42746, EconCSLib.GameTheory.CoalitionalGame.ShapleyUniqueness
+          </span>
+          
+          
+          <p class="lean-docstring">A player outside the required coalition cannot affect the prize.</p>
+          <pre class="lean-signature"><code>theorem unanimityGame_isNullPlayer {T : Finset N} (hT : T.Nonempty) (c : ℝ)
+    {i : N} (hi : i ∉ T) : (unanimityGame T hT c).IsNullPlayer i</code></pre>
+        </li>
+        
+        <li class="lean-ref">
+          <span class="badge lean-kind">theorem</span>
+          
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/8b427461d8ef6106c5d5ae428049e2a8cd012fea/EconCSLib/GameTheory/CoalitionalGame/ShapleyUniqueness.lean#L51"><code>CoalitionalGame.unanimityGame_areSymmetric</code></a>
+          
+          
+          
+          <span class="lean-source-meta">
+            EconCSLib @ 8b42746, EconCSLib.GameTheory.CoalitionalGame.ShapleyUniqueness
+          </span>
+          
+          
+          <p class="lean-docstring">Two required players are symmetric, even when the prize is negative.</p>
+          <pre class="lean-signature"><code>theorem unanimityGame_areSymmetric {T : Finset N} (hT : T.Nonempty) (c : ℝ)
+    {i j : N} (hi : i ∈ T) (hj : j ∈ T) : (unanimityGame T hT c).AreSymmetric i j</code></pre>
+        </li>
+        
+        <li class="lean-ref">
+          <span class="badge lean-kind">theorem</span>
+          
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/8b427461d8ef6106c5d5ae428049e2a8cd012fea/EconCSLib/GameTheory/CoalitionalGame/ShapleyUniqueness.lean#L64"><code>CoalitionalGame.payoff_unanimityGame</code></a>
+          
+          
+          
+          <span class="lean-source-meta">
+            EconCSLib @ 8b42746, EconCSLib.GameTheory.CoalitionalGame.ShapleyUniqueness
+          </span>
+          
+          
+          
+          <pre class="lean-signature"><code>theorem payoff_unanimityGame {φ : CoalitionalGame N ℝ → N → ℝ}
+    (he : SatisfiesEfficiency φ) (hs : SatisfiesSymmetry φ) (hn : SatisfiesNullPlayer φ)
+    {T : Finset N} (hT : T.Nonempty) (c : ℝ) (i : N) :
+    φ (unanimityGame T hT c) i = if i ∈ T then c / T.card else 0</code></pre>
+        </li>
+        
+        <li class="lean-ref">
+          <span class="badge lean-kind">theorem</span>
+          
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/8b427461d8ef6106c5d5ae428049e2a8cd012fea/EconCSLib/GameTheory/CoalitionalGame/ShapleyUniqueness.lean#L83"><code>CoalitionalGame.shapleyValue_satisfiesSymmetry</code></a>
+          
+          
+          
+          <span class="lean-source-meta">
+            EconCSLib @ 8b42746, EconCSLib.GameTheory.CoalitionalGame.ShapleyUniqueness
+          </span>
+          
+          
+          
+          <pre class="lean-signature"><code>theorem shapleyValue_satisfiesSymmetry : SatisfiesSymmetry (N := N) shapleyValue</code></pre>
+        </li>
+        
+        <li class="lean-ref">
+          <span class="badge lean-kind">theorem</span>
+          
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/8b427461d8ef6106c5d5ae428049e2a8cd012fea/EconCSLib/GameTheory/CoalitionalGame/ShapleyUniqueness.lean#L117"><code>CoalitionalGame.shapleyValue_satisfiesNullPlayer</code></a>
+          
+          
+          
+          <span class="lean-source-meta">
+            EconCSLib @ 8b42746, EconCSLib.GameTheory.CoalitionalGame.ShapleyUniqueness
+          </span>
+          
+          
+          
+          <pre class="lean-signature"><code>theorem shapleyValue_satisfiesNullPlayer : SatisfiesNullPlayer (N := N) shapleyValue</code></pre>
+        </li>
+        
+        <li class="lean-ref">
+          <span class="badge lean-kind">theorem</span>
+          
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/8b427461d8ef6106c5d5ae428049e2a8cd012fea/EconCSLib/GameTheory/CoalitionalGame/ShapleyUniqueness.lean#L125"><code>CoalitionalGame.shapleyValue_satisfiesAdditivity</code></a>
+          
+          
+          
+          <span class="lean-source-meta">
+            EconCSLib @ 8b42746, EconCSLib.GameTheory.CoalitionalGame.ShapleyUniqueness
+          </span>
+          
+          
+          <p class="lean-docstring">The marginal contribution formula is additive in the game. [MSZ 18.18]</p>
+          <pre class="lean-signature"><code>theorem shapleyValue_satisfiesAdditivity : SatisfiesAdditivity (N := N) shapleyValue</code></pre>
+        </li>
+        
+        <li class="lean-ref">
+          <span class="badge lean-kind">theorem</span>
+          
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/8b427461d8ef6106c5d5ae428049e2a8cd012fea/EconCSLib/GameTheory/CoalitionalGame/ShapleyUniqueness.lean#L135"><code>CoalitionalGame.unanimityGame_induction</code></a>
+          
+          
+          
+          <span class="lean-source-meta">
+            EconCSLib @ 8b42746, EconCSLib.GameTheory.CoalitionalGame.ShapleyUniqueness
+          </span>
+          
+          
+          
+          <pre class="lean-signature"><code>theorem unanimityGame_induction {P : CoalitionalGame N ℝ → Prop}
+    (zero : ∀ G, (∀ S, G.v S = 0) → P G)
+    (step : ∀ G, P G → ∀ (T : Finset N) (hT : T.Nonempty) (c : ℝ),
+      P ⟨fun S =&gt; G.v S + (unanimityGame T hT c).v S, by
+        rw [G.empty_zero, (unanimityGame T hT c).empty_zero, add_zero]⟩)
+    (G : CoalitionalGame N ℝ) : P G</code></pre>
+        </li>
+        
+        <li class="lean-ref">
+          <span class="badge lean-kind">theorem</span>
+          
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/8b427461d8ef6106c5d5ae428049e2a8cd012fea/EconCSLib/GameTheory/CoalitionalGame/ShapleyUniqueness.lean#L191"><code>CoalitionalGame.shapleyValue_unique</code></a>
+          
+          
+          
+          <span class="lean-source-meta">
+            EconCSLib @ 8b42746, EconCSLib.GameTheory.CoalitionalGame.ShapleyUniqueness
+          </span>
+          
+          
+          
+          <pre class="lean-signature"><code>theorem shapleyValue_unique {φ : CoalitionalGame N ℝ → N → ℝ}
+    (he : SatisfiesEfficiency φ) (hs : SatisfiesSymmetry φ)
+    (hn : SatisfiesNullPlayer φ) (ha : SatisfiesAdditivity φ) :
+    φ = shapleyValue</code></pre>
+        </li>
+        
+        <li class="lean-ref">
+          <span class="badge lean-kind">theorem</span>
+          
+          <a href="https://github.com/gametheoryinlean/EconCSLib/blob/8b427461d8ef6106c5d5ae428049e2a8cd012fea/EconCSLib/GameTheory/CoalitionalGame/ShapleyUniqueness.lean#L208"><code>CoalitionalGame.shapleyValue_iff</code></a>
+          
+          
+          
+          <span class="lean-source-meta">
+            EconCSLib @ 8b42746, EconCSLib.GameTheory.CoalitionalGame.ShapleyUniqueness
+          </span>
+          
+          
+          <p class="lean-docstring">The four axioms characterize the Shapley value. [MSZ 18.13, 18.15]</p>
+          <pre class="lean-signature"><code>theorem shapleyValue_iff (φ : CoalitionalGame N ℝ → N → ℝ) :
+    (SatisfiesEfficiency φ ∧ SatisfiesSymmetry φ ∧ SatisfiesNullPlayer φ ∧
+      SatisfiesAdditivity φ) ↔ φ = shapleyValue</code></pre>
+        </li>
+        
       </ul>
       
       <p class="lean-modules">Modules:
-        <a href="https://github.com/gametheoryinlean/EconCSLib/blob/e8f338d188a077396383585a49ae69542c3a9167/EconCSLib/GameTheory/CoalitionalGame/ShapleyValue.lean#L1"><code>EconCSLib.GameTheory.CoalitionalGame.ShapleyValue</code></a>
+        <a href="https://github.com/gametheoryinlean/EconCSLib/blob/8b427461d8ef6106c5d5ae428049e2a8cd012fea/EconCSLib/GameTheory/CoalitionalGame/ShapleyValue.lean#L1"><code>EconCSLib.GameTheory.CoalitionalGame.ShapleyValue</code></a>, <a href="https://github.com/gametheoryinlean/EconCSLib/blob/8b427461d8ef6106c5d5ae428049e2a8cd012fea/EconCSLib/GameTheory/CoalitionalGame/ShapleyUniqueness.lean#L1"><code>EconCSLib.GameTheory.CoalitionalGame.ShapleyUniqueness</code></a>
       </p>
       
     </div>
@@ -1092,21 +1271,34 @@
 
   <div class="theorem_thmcontent thm-content body">
     <h1>Shapley Uniqueness Theorem</h1>
-<p><strong>Theorem.</strong> The Shapley value is the unique single-valued solution concept
-that satisfies efficiency, symmetry, the null-player property, and
-additivity.</p>
+<p><strong>Theorem.</strong> On finite real-valued transferable-utility games, a payoff
+rule satisfies efficiency, symmetry, the null player property and additivity
+if and only if it is the Shapley value.</p>
     
     <details class="proof-details">
       <summary>Proof</summary>
       <div class="proof-body">
         <p>Sketch</p>
-<p>The usual proof expands arbitrary games in a basis of unanimity games.
-The four axioms determine the value uniquely on unanimity games: players in
-the winning coalition receive equal shares and players outside it are null.
-Additivity then extends the determination to every game.</p>
+<p>First check the axioms for the Shapley formula. Use
+[[game_theory.cooperative_game.shapley_value_efficient]] for efficiency.
+Swapping symmetric players bijects their predecessor coalitions, preserving
+the weights and marginal contributions. A null player has zero marginal
+contribution in every term. Marginal contributions add when games are added.</p>
+<p>For uniqueness, fix a nonempty coalition $T$ and a real prize $c$. The
+unanimity game pays $c$ to a coalition precisely when it contains $T$ and
+zero otherwise. Players outside $T$ are null. Its members are symmetric,
+so efficiency gives each member $c/|T|$. This argument works directly for
+every real prize and requires no homogeneity assumption.</p>
+<p>Process nonempty coalitions in order of increasing size. At coalition $T$,
+subtract the unanimity game whose prize is the current residual worth of
+$T$. This sets the worth of $T$ to zero while leaving every previously
+processed coalition unchanged. Only supersets of $T$ can change. The
+residual eventually vanishes everywhere, and the null player property
+determines all payoffs there. Adding the games back proves uniqueness.</p>
 <h2>Lean Status</h2>
-<p>The Lean module defines the Shapley value and its axioms. Uniqueness remains a
-blueprint target with the unanimity-game proof route.</p>
+<p><code>CoalitionalGame.unanimityGame_induction</code> gives the general induction
+principle. <code>CoalitionalGame.shapleyValue_unique</code> proves uniqueness and
+<code>CoalitionalGame.shapleyValue_iff</code> states the full characterization.</p>
 <h2>References</h2>
 <ul>
 <li>[MSZ Ch.18, Thm 18.13 and Thm 18.15] Maschler, Solan, Zamir,

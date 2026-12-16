@@ -1039,11 +1039,23 @@
         "game_theory.cooperative_game",
         "game_theory.cooperative_game.shapley_value"
       ],
-      "lean_declarations": [],
+      "lean_declarations": [
+        "CoalitionalGame.unanimityGame",
+        "CoalitionalGame.unanimityGame_isNullPlayer",
+        "CoalitionalGame.unanimityGame_areSymmetric",
+        "CoalitionalGame.payoff_unanimityGame",
+        "CoalitionalGame.shapleyValue_satisfiesSymmetry",
+        "CoalitionalGame.shapleyValue_satisfiesNullPlayer",
+        "CoalitionalGame.shapleyValue_satisfiesAdditivity",
+        "CoalitionalGame.unanimityGame_induction",
+        "CoalitionalGame.shapleyValue_unique",
+        "CoalitionalGame.shapleyValue_iff"
+      ],
       "topic": "game_theory.cooperative_game",
       "uses": [
         "game_theory.cooperative_game.shapley_axioms",
-        "game_theory.cooperative_game.shapley_value"
+        "game_theory.cooperative_game.shapley_value",
+        "game_theory.cooperative_game.shapley_value_efficient"
       ]
     },
     {
@@ -1103,7 +1115,8 @@
         "game_theory.cooperative_game.shapley_value"
       ],
       "used_by": [
-        "game_theory.cooperative_game.shapley_in_core_convex"
+        "game_theory.cooperative_game.shapley_in_core_convex",
+        "game_theory.cooperative_game.shapley_uniqueness"
       ]
     },
     {
@@ -14919,6 +14932,10 @@
     },
     {
       "from": "game_theory.cooperative_game.shapley_value",
+      "to": "game_theory.cooperative_game.shapley_uniqueness"
+    },
+    {
+      "from": "game_theory.cooperative_game.shapley_value_efficient",
       "to": "game_theory.cooperative_game.shapley_uniqueness"
     },
     {
